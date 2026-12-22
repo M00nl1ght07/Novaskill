@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m00nl1ght07.github.io/Novaskill/sitemap.xml
