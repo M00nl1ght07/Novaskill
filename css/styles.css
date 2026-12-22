@@ -1,0 +1,554 @@
+/* NovaSkill: отчёт об отделе продаж.
+   Вёрстка mobile-first: базовые стили рассчитаны на 320 px,
+   дальше страница достраивается на 600, 900 и 1200 px. */
+
+/* ---------- Шрифты (лежат локально, чтобы не ходить на чужие серверы) ---------- */
+
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/golos-text-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/golos-text-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/golos-text-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/golos-text-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+}
+
+/* ---------- Основа ---------- */
+
+:root {
+  --ink: #111111;
+  --paper: #ffffff;
+  --accent: #e8410b;       /* оранжевый для графики: везде означает проблему */
+  --accent-text: #c2360a;  /* он же для мелкого текста, проходит контраст 4.5:1 */
+  --ok: #1b6b3a;
+  --muted: #555555;
+  --ghost: #8a8a8a;        /* только для крупных заголовков */
+  --empty: #e3e3e3;
+
+  --pad: clamp(16px, 4.4vw, 24px);
+  --gap-section: clamp(72px, 9vw, 112px);
+  --font-text: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+html.is-locked { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+i, b { font-style: normal; font-weight: inherit; }
+[id] { scroll-margin-top: 16px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  /* max() не даёт контенту уйти под вырез экрана в альбомной ориентации */
+  padding-inline: max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: 8px; top: -100px;
+  padding: 12px 16px;
+  background: var(--ink); color: var(--paper);
+  z-index: 20;
+}
+.skip-link:focus { top: 8px; }
+
+.display, .num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+h2.display {
+  max-width: 1000px;
+  font-size: clamp(40px, 5.6vw, 84px);
+  text-wrap: balance;
+}
+.ghost { color: var(--ghost); }
+.accent { color: var(--accent); }
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.lead { margin-top: 28px; max-width: 720px; font-size: 17px; }
+
+.btn {
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- Шапка ---------- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-block: 12px 20px;
+  font-size: 14px;
+}
+.top__brand { font-weight: 600; letter-spacing: 0.14em; text-decoration: none; padding-block: 12px; }
+.top__nav { display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 3vw, 24px); }
+.top__nav a { padding-block: 12px; text-decoration: none; }
+.top__nav a:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Первый экран: сутки ---------- */
+
+.hero { position: relative; }
+
+.hero__title { font-size: clamp(46px, 14.4vw, 110px); line-height: 0.88; }
+
+.hero__verdict { margin-top: 24px; max-width: 560px; }
+.hero__lead {
+  margin-top: 10px;
+  font-size: clamp(21px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.trio { display: flex; gap: clamp(12px, 2vw, 28px); margin-top: 24px; }
+.trio li { flex: 1; border-top: 3px solid var(--ink); padding-top: 8px; }
+.trio .num { display: block; font-size: clamp(56px, 6vw, 72px); line-height: 0.95; }
+.trio span { font-size: 14px; color: var(--muted); }
+.hero__verdict .btn { margin-top: 24px; width: 100%; }
+
+.hero__figure { margin-top: 36px; }
+
+.day { position: relative; padding-top: 72px; }
+.day__peak {
+  position: absolute;
+  top: 0;
+  /* середина окна 18:30–22:30 на шкале суток */
+  left: 52.08%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.day__peak .num { display: block; font-size: clamp(44px, 6vw, 76px); color: var(--accent); }
+.day__peak span { font-size: 14px; }
+
+.day__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1px, 0.25vw, 3px);
+  height: clamp(200px, 56vw, 320px);
+  border-bottom: 2px solid var(--ink);
+}
+.day__bars i { flex: 1 1 0; height: 11%; background: var(--ink); }
+.day__bars .is-peak { height: 100%; background: var(--accent); }
+
+.day__axis { position: relative; height: 22px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.day__axis span { position: absolute; top: 0; }
+.day__axis .t-0800 { left: 0; }
+.day__axis .t-1200 { left: 16.67%; }
+.day__axis .t-1830 { left: 43.75%; transform: translateX(-50%); }
+.day__axis .t-2230 { left: 60.42%; transform: translateX(-50%); }
+.day__axis .t-0340 { left: 81.94%; transform: translateX(-50%); }
+.day__axis .t-1830, .day__axis .t-2230, .day__axis .t-0340 { color: var(--ink); font-weight: 600; }
+
+/* отрезок ожидания: от 19:00 до 03:40 */
+.day__wait {
+  position: relative;
+  height: 20px;
+  margin-top: 4px;
+  margin-left: 45.83%;
+  width: 36.11%;
+  border-inline: 4px solid var(--ink);
+}
+.day__wait::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 8px;
+  height: 4px;
+  background: var(--ink);
+}
+.hero__caption { margin-top: 10px; max-width: 760px; }
+
+/* ---------- Разделы ---------- */
+
+.section { margin-top: var(--gap-section); }
+.section::before { content: ""; display: block; margin-bottom: 20px; border-top: 3px solid var(--ink); }
+
+/* переключатели */
+.seg { display: flex; margin-top: 32px; }
+.seg button {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0 clamp(8px, 2.6vw, 24px);
+  margin-right: -2px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.seg button:last-child { margin-right: 0; }
+.seg button:hover { background: #f1f1f1; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { position: relative; z-index: 1; }
+
+/* показатели периода */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px clamp(16px, 3vw, 40px);
+  margin-top: 36px;
+}
+.kpis .num { display: block; font-size: clamp(64px, 9vw, 104px); }
+.kpis .is-accent .num { color: var(--accent); }
+.kpis__label { display: block; margin-top: 6px; font-weight: 600; line-height: 1.25; }
+.kpis__note { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+
+/* столбцы по месяцам */
+.chart { margin-top: 48px; }
+.cols {
+  --plot: clamp(200px, 40vw, 300px);
+  position: relative;
+  display: flex;
+  gap: clamp(6px, 1.6vw, 24px);
+}
+.cols::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: var(--plot);
+  height: 2px;
+  background: var(--ink);
+}
+.cols__col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--plot) auto;
+}
+.cols__col .num { align-self: end; grid-area: 1 / 1; font-size: clamp(26px, 3.4vw, 44px); line-height: 1; }
+.cols__col i {
+  grid-area: 1 / 1;
+  align-self: end;
+  height: calc(var(--plot) * var(--share) * 0.8);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+/* подпись со значением ставим над столбцом: сдвигаем на его высоту */
+.cols__col .num { margin-bottom: calc(var(--plot) * var(--share) * 0.8 + 6px); }
+.cols__col b { margin-top: 10px; font-size: clamp(11px, 2.9vw, 13px); line-height: 1.2; color: var(--muted); hyphens: auto; }
+.cols__col.is-current i { background: var(--accent); border-color: var(--accent); }
+.cols__col.is-outline i { background: transparent; }
+/* доля от пика 690 */
+.cols__col--jun { --share: 0.1333; }
+.cols__col--jul { --share: 0.1841; }
+.cols__col--aug { --share: 0.2551; }
+.cols__col--launch { --share: 0.6087; }
+.cols__col--peak { --share: 1; }
+.chart figcaption { margin-top: 16px; max-width: 720px; font-size: 14px; color: var(--muted); }
+
+/* строки «число, подпись, полоса из ста» */
+.rows { display: grid; gap: 28px; margin-top: 36px; }
+.row {
+  display: grid;
+  grid-template-columns: clamp(96px, 26vw, 150px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 12px;
+}
+.row .num { font-size: clamp(56px, 7vw, 80px); }
+.row--accent .num { color: var(--accent); }
+.row .strip { grid-column: 1 / -1; }
+
+.strip { display: flex; flex-wrap: wrap; gap: 2px 1px; }
+.strip i { flex: 0 0 calc(2% - 1px); height: 18px; background: var(--empty); transition: background-color 0.25s; }
+.strip i.is-on { background: var(--ink); }
+.strip--accent i.is-on { background: var(--accent); }
+
+/* ---------- Расчёт штата ---------- */
+
+.calc { display: grid; gap: 48px; margin-top: 8px; }
+.calc__label { display: block; margin-top: 28px; font-weight: 600; }
+
+.stepper { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.stepper__btn {
+  flex: none;
+  width: 52px; height: 52px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+.stepper__btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.stepper__btn:disabled { opacity: 0.3; cursor: default; }
+.stepper__value {
+  min-width: 1.25em;
+  font-size: clamp(120px, 34vw, 190px);
+  line-height: 0.85;
+  text-align: center;
+}
+
+.calc__range {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 8px 0 0;
+  accent-color: var(--accent);
+  touch-action: pan-y;
+}
+.calc__scale { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+
+.status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.status .num { font-size: clamp(56px, 7vw, 80px); }
+.status span { flex: 1 1 240px; }
+.calc__result[data-status="deficit"] .status .num { color: var(--accent-text); }
+.calc__result[data-status="reserve"] .status .num { color: var(--ok); }
+
+/* Каждый столбец: менеджер. Вся высота равна 11,2 ч, контур смены в 7 ч занимает 62,5%. */
+.people {
+  --base: 61%;
+  --over: 0%;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.5vw, 8px);
+  height: clamp(160px, 30vw, 220px);
+  margin-top: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+.people i { position: relative; flex: 1 1 0; max-width: 56px; height: 100%; }
+.people i[hidden] { display: none; }
+.people i::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--base);
+  background: var(--ink);
+  transition: height 0.2s;
+}
+.people i::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 62.5%;
+  height: var(--over);
+  background: var(--accent);
+  transition: height 0.2s;
+}
+.people b {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 62.5%;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+}
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(16px, 3vw, 40px); margin-top: 28px; }
+.stats li { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 14px; color: var(--muted); }
+.stats li:first-child { grid-column: 1 / -1; }
+.stats .num { display: block; font-size: clamp(52px, 6vw, 64px); line-height: 0.95; color: var(--ink); }
+
+.subhead { margin-top: 56px; font-size: 16px; font-weight: 600; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; margin-top: 8px; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--ink); }
+.facts dd { font-weight: 600; white-space: nowrap; }
+
+/* ---------- План ---------- */
+
+.steps { display: grid; gap: 32px 48px; margin-top: 40px; }
+.steps li { display: flex; gap: 18px; }
+.steps .num { flex: none; min-width: 0.45em; font-size: clamp(96px, 10vw, 120px); line-height: 0.8; color: var(--accent); }
+.steps h3 { margin-bottom: 8px; font-size: 21px; font-weight: 600; line-height: 1.2; }
+#plan .btn { margin-top: 40px; width: 100%; }
+
+/* ---------- Подвал ---------- */
+
+.foot {
+  margin-top: var(--gap-section);
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px 48px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.foot::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--ink); margin-bottom: 12px; }
+
+/* ---------- Окно с рекомендацией ---------- */
+
+.rec {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(20px, 5vw, 44px);
+  border: 0;
+  border-top: 10px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rec::backdrop { background: rgba(17, 17, 17, 0.78); }
+.rec .display { font-size: clamp(42px, 9vw, 72px); }
+.rec__list { margin-top: 24px; border-bottom: 1px solid var(--ink); }
+.rec__list li { padding: 14px 0; border-top: 1px solid var(--ink); }
+.rec .btn { margin-top: 24px; }
+
+/* ---------- От 600 px: планшет ---------- */
+
+@media (min-width: 600px) {
+  .hero__verdict .btn, #plan .btn { width: auto; }
+  .seg { display: inline-flex; }
+  .seg button { flex: 0 0 auto; }
+  .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .day__axis { font-size: 13px; }
+  .day__bars { height: 340px; }
+  .strip { flex-wrap: nowrap; gap: 1px; }
+  .strip i { flex: 1 1 0; min-width: 0; height: 40px; }
+  #funnel .strip i { height: 52px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: 1.3fr 1fr 1fr; }
+  .stats li:first-child { grid-column: auto; }
+  .foot { grid-template-columns: 1.6fr 1fr; }
+}
+
+/* ---------- Планшет в портрете: заголовок и решение в две колонки ---------- */
+
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 32px; align-items: end; }
+  .hero__title { font-size: clamp(60px, 11vw, 96px); }
+  .hero__verdict { margin-top: 0; }
+  .hero__figure { grid-column: 1 / -1; }
+}
+
+/* ---------- От 900 px: заголовок и решение встают поверх графика ---------- */
+
+@media (min-width: 900px) {
+  /* Низкие столбцы оставляют над собой пустоту: в неё вписаны заголовок слева и решение справа. */
+  .hero__title {
+    position: absolute; left: var(--pad); top: 0;
+    width: calc((100% - 2 * var(--pad)) * 0.41);
+    font-size: clamp(56px, 7.4vw, 104px);
+    z-index: 1;
+  }
+  .hero__verdict {
+    position: absolute; right: var(--pad); top: 0;
+    width: calc((100% - 2 * var(--pad)) * 0.355);
+    margin-top: 0;
+    z-index: 1;
+  }
+  .hero__figure { margin-top: 0; }
+  .day { padding-top: clamp(96px, 9vw, 119px); }
+  .day__bars { height: clamp(360px, 33vw, 421px); }
+
+  .row { grid-template-columns: clamp(110px, 11vw, 150px) minmax(0, 300px) minmax(0, 1fr); align-items: end; gap: 12px 24px; }
+  .row .strip { grid-column: auto; }
+  .row__text { padding-bottom: 6px; }
+
+  .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 64px; margin-top: 8px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- От 1200 px ---------- */
+
+@media (min-width: 1200px) {
+  .wrap { --pad: 24px; }
+  .row { grid-template-columns: 150px minmax(0, 300px) minmax(0, 1fr); gap: 12px 40px; }
+}
+
+/* ---------- Низкий экран: телефон на боку ---------- */
+
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 899px) {
+  .hero__title { font-size: clamp(40px, 9vw, 72px); }
+  .day__bars { height: 180px; }
+}
+
+/* ---------- Без анимаций, если так настроена система ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* ---------- Печать: отчёт без кнопок ---------- */
+
+@media print {
+  .top__nav, .seg, .btn, .stepper__btn, .calc__range, .calc__scale, .skip-link { display: none !important; }
+  .section { margin-top: 40px; break-inside: avoid; }
+  body { font-size: 12pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Страница статическая: разрешаем только собственные файлы. Запрет встраивания в iframe
+     задаётся заголовком frame-ancestors, через meta он не работает (см. README). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+
+<title>NovaSkill: нужен ли собственный отдел продаж. Отчёт за лето 2026</title>
+<meta name="description" content="Интерактивный отчёт для коммерческого директора NovaSkill: 64% контактов приходят вечером, первый ответ через 8 ч 40 мин. Вывод: переходить на собственный отдел продаж, 7 менеджеров в смене, 10 в штате, 12 с резервом.">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="NovaSkill">
+<meta property="og:title" content="Клиенты приходят вечером. Отвечаем мы утром.">
+<meta property="og:description" content="Отчёт о продажах NovaSkill за лето 2026: стоит ли переходить с аутсорса на собственный отдел и какой нужен штат.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="top wrap">
+  <a class="top__brand" href="#main" aria-label="NovaSkill, к началу отчёта">NOVASKILL</a>
+  <nav class="top__nav" aria-label="Разделы отчёта">
+    <a href="#flow">Поток</a>
+    <a href="#speed">Скорость</a>
+    <a href="#funnel">Воронка</a>
+    <a href="#staff">Штат</a>
+    <a href="#plan">План</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="display hero__title">Клиенты приходят вечером. <span class="ghost">Отвечаем мы утром.</span></h1>
+
+    <div class="hero__verdict">
+      <p class="eyebrow">Решение</p>
+      <p class="hero__lead">Свой отдел продаж нужен. Людей столько же, смены другие.</p>
+      <ul class="trio">
+        <li><strong class="num">7</strong> <span>в смене</span></li>
+        <li><strong class="num">10</strong> <span>в штате</span></li>
+        <li><strong class="num">12</strong> <span>с резервом</span></li>
+      </ul>
+      <button type="button" class="btn" data-open-rec>Показать рекомендацию</button>
+    </div>
+
+    <figure class="hero__figure">
+      <div class="day" aria-hidden="true">
+        <p class="day__peak"><strong class="num">64%</strong><span>контактов за 4 часа</span></p>
+        <!-- 48 получасовых столбцов с 08:00. Окно 18:30–22:30 занимает столбцы с 22-го по 29-й. -->
+        <div class="day__bars">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i class="is-peak"></i><i class="is-peak"></i><i class="is-peak"></i><i class="is-peak"></i>
+          <i class="is-peak"></i><i class="is-peak"></i><i class="is-peak"></i><i class="is-peak"></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="day__axis">
+          <span class="t-0800">08:00</span>
+          <span class="t-1200">12:00</span>
+          <span class="t-1830">18:30</span>
+          <span class="t-2230">22:30</span>
+          <span class="t-0340">03:40</span>
+        </div>
+        <div class="day__wait"></div>
+      </div>
+      <figcaption class="hero__caption">
+        <strong>8 ч 40 мин</strong> ждёт первого ответа тот, кто написал в 19:00: ответ приходит в 03:40.
+        <span class="sr-only">На графике сутки с 8 утра до 8 утра по получасам. С 18:30 до 22:30 приходит 64% контактов, поток в это окно примерно в девять раз плотнее, чем в остальное время.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="flow" class="section wrap" aria-labelledby="flow-title">
+    <h2 id="flow-title" class="display">Поток вырос почти вдвое. <span class="ghost">В дни запуска он ещё в 2–4 раза выше.</span></h2>
+
+    <div class="seg" role="group" aria-label="Период">
+      <button type="button" data-period="jun" aria-pressed="false">Июнь</button>
+      <button type="button" data-period="jul" aria-pressed="false">Июль</button>
+      <button type="button" data-period="aug" aria-pressed="true">Август</button>
+    </div>
+
+    <ul class="kpis" aria-live="polite">
+      <li><strong class="num" id="kpi-warm">176</strong><span class="kpis__label">тёплых контактов в день</span><span class="kpis__note" id="kpi-growth">+91% к июню</span></li>
+      <li><strong class="num" id="kpi-hot">18</strong><span class="kpis__label">горячих заявок в день</span><span class="kpis__note">пик за день: 86</span></li>
+      <li><strong class="num" id="kpi-ratio">9,8</strong><span class="kpis__label">контактов на одну горячую</span><span class="kpis__note">чем меньше, тем теплее поток</span></li>
+      <li class="is-accent"><strong class="num" id="kpi-need">7</strong><span class="kpis__label">менеджеров нужно в смене</span><span class="kpis__note" id="kpi-need-note">48 ч работы в день / 7 ч</span></li>
+    </ul>
+
+    <figure class="chart">
+      <ol class="cols" aria-hidden="true">
+        <li class="cols__col cols__col--jun" data-col="jun"><span class="num">92</span><i></i><b>Июнь</b></li>
+        <li class="cols__col cols__col--jul" data-col="jul"><span class="num">127</span><i></i><b>Июль</b></li>
+        <li class="cols__col cols__col--aug is-current" data-col="aug"><span class="num">176</span><i></i><b>Август</b></li>
+        <li class="cols__col cols__col--launch is-outline"><span class="num">420</span><i></i><b>День запуска</b></li>
+        <li class="cols__col cols__col--peak is-outline"><span class="num">690</span><i></i><b>Пик запуска</b></li>
+      </ol>
+      <div class="sr-only"><table>
+        <caption>Поток обращений по периодам</caption>
+        <thead><tr><th scope="col">Период</th><th scope="col">Тёплых контактов в день</th><th scope="col">Горячих заявок в день</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Июнь</th><td>92</td><td>9</td></tr>
+          <tr><th scope="row">Июль</th><td>127</td><td>14</td></tr>
+          <tr><th scope="row">Август</th><td>176</td><td>18</td></tr>
+          <tr><th scope="row">День живого запуска, в среднем</th><td>420</td><td>нет данных</td></tr>
+          <tr><th scope="row">Пик запуска</th><td>690</td><td>86</td></tr>
+        </tbody>
+      </table></div>
+      <figcaption>Новые тёплые контакты в день. Закрашенные столбцы показывают обычные дни, контурные показывают дни живого запуска, они длятся около двух суток.</figcaption>
+    </figure>
+  </section>
+
+  <section id="speed" class="section wrap" aria-labelledby="speed-title">
+    <h2 id="speed-title" class="display">Первый ответ через <span class="accent">8 ч 40 мин.</span> <span class="ghost">Это медиана, а не худший случай.</span></h2>
+
+    <ul class="rows">
+      <li class="row"><strong class="num">6%</strong><span class="row__text">получают ответ за 15 минут</span><span class="strip" data-n="6" aria-hidden="true"></span></li>
+      <li class="row"><strong class="num">34%</strong><span class="row__text">получают ответ за 3 рабочих часа</span><span class="strip" data-n="34" aria-hidden="true"></span></li>
+      <li class="row"><strong class="num">65%</strong><span class="row__text">сообщений, где сначала отвечает только автоматика</span><span class="strip strip--accent" data-n="65" aria-hidden="true"></span></li>
+    </ul>
+    <p class="note">Каждая полоска справа: одно обращение из ста.</p>
+  </section>
+
+  <section id="funnel" class="section wrap" aria-labelledby="funnel-title">
+    <h2 id="funnel-title" class="display">Горячая заявка оплачивается в шесть раз чаще. <span class="ghost">Её мы и заставляем ждать.</span></h2>
+
+    <div class="seg" role="group" aria-label="Тип обращения">
+      <button type="button" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+      <button type="button" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
+    </div>
+
+    <ol class="rows" aria-live="polite">
+      <li class="row"><strong class="num" data-step="0">100</strong><span class="row__text">вошли в воронку</span><span class="strip" data-n="100" data-step-strip="0" aria-hidden="true"></span></li>
+      <li class="row"><strong class="num" data-step="1">64</strong><span class="row__text">начали диалог</span><span class="strip" data-n="64" data-step-strip="1" aria-hidden="true"></span></li>
+      <li class="row"><strong class="num" data-step="2">18</strong><span class="row__text">оформили заказ или внесли деньги</span><span class="strip" data-n="18" data-step-strip="2" aria-hidden="true"></span></li>
+      <li class="row row--accent"><strong class="num" data-step="3">7</strong><span class="row__text">полностью оплатили за 14 дней</span><span class="strip strip--accent" data-n="7" data-step-strip="3" aria-hidden="true"></span></li>
+    </ol>
+    <p class="lead" id="funnel-note">Из 100 тёплых контактов до полной оплаты доходят 7. Треть теряется ещё до диалога.</p>
+
+    <div class="sr-only"><table>
+      <caption>Воронка продаж на 100 обращений</caption>
+      <thead><tr><th scope="col">Этап</th><th scope="col">Из 100 тёплых контактов</th><th scope="col">Из 100 горячих заявок</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Начали диалог</th><td>64</td><td>82</td></tr>
+        <tr><th scope="row">Оформили заказ или внесли деньги</th><td>18</td><td>61</td></tr>
+        <tr><th scope="row">Полностью оплатили за 14 дней</th><td>7</td><td>43</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="staff" class="section wrap" aria-labelledby="staff-title">
+    <h2 id="staff-title" class="display">Сколько менеджеров ставить в смену. <span class="ghost">Подвигайте и найдите предел.</span></h2>
+
+    <div class="calc">
+      <div class="calc__controls">
+        <div class="seg" role="group" aria-label="Сценарий дня">
+          <button type="button" data-scenario="usual" aria-pressed="true">Обычный день</button>
+          <button type="button" data-scenario="launch" aria-pressed="false">День запуска</button>
+        </div>
+        <p class="note" id="scenario-note">Обычный день августа: 176 контактов, около 48 ч полезной работы.</p>
+
+        <label class="calc__label" for="shift">Менеджеров в смене</label>
+        <div class="stepper">
+          <button type="button" class="stepper__btn" id="shift-dec" aria-label="Убрать одного менеджера">−</button>
+          <output class="num stepper__value" id="shift-value" for="shift">7</output>
+          <button type="button" class="stepper__btn" id="shift-inc" aria-label="Добавить одного менеджера">+</button>
+        </div>
+        <input class="calc__range" id="shift" type="range" min="4" max="20" step="1" value="7">
+        <div class="calc__scale" aria-hidden="true"><span>4</span><span>у подрядчика сейчас в среднем 9,2</span><span>20</span></div>
+      </div>
+
+      <div class="calc__result" id="calc-result" data-status="balance" aria-live="polite">
+        <p class="status"><strong class="num" id="status-name">Баланс</strong> <span id="status-text">Смена закрывает поток почти без запаса: свободно 1,0 ч в день.</span></p>
+
+        <div class="people" id="people" aria-hidden="true"></div>
+        <p class="note">Один столбец: один менеджер. Контур показывает 7 полезных часов за смену, заливка показывает нагрузку. Оранжевое не помещается в смену.</p>
+
+        <ul class="stats">
+          <li><strong class="num"><span id="stat-load">6,9</span> ч</strong><span>на человека при возможных 7. Загрузка <span id="stat-util">98</span>%</span></li>
+          <li><strong class="num" id="stat-base">10</strong><span>в штате при графике 5/2</span></li>
+          <li><strong class="num" id="stat-reserve">12</strong><span>с резервом 20%</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subhead">Что сейчас у подрядчика</h3>
+    <dl class="facts">
+      <div><dt>Менеджеров в штате</dt><dd>12</dd></div>
+      <div><dt>В смене в среднем</dt><dd>9,2</dd></div>
+      <div><dt>Активность на менеджера</dt><dd>6,2 ч в день</dd></div>
+      <div><dt>Телефон с гудками</dt><dd>128 мин в день</dd></div>
+      <div><dt>Попыток звонка</dt><dd>96 в день</dd></div>
+      <div><dt>Сообщений</dt><dd>118 в день</dd></div>
+    </dl>
+    <p class="lead">Смена подрядчика даёт около 57 часов активности в день при нужных 48. Часов хватает. Не хватает людей в те четыре часа, когда приходят клиенты.</p>
+  </section>
+
+  <section id="plan" class="section wrap" aria-labelledby="plan-title">
+    <h2 id="plan-title" class="display">Свой отдел как ядро. <span class="ghost">Подрядчик как резерв на запуски.</span></h2>
+
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div><h3>Собрать ядро из 10 человек</h3><p>7 менеджеров в смене, график 5/2. Смены строим от вечернего окна 18:30–22:30, а не от обычного рабочего дня.</p></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div><h3>Довести штат до 12</h3><p>Два человека сверху закрывают отпуска и болезни. Первая цель команды: горячая заявка получает ответ человека за 15 минут.</p></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <div><h3>Оставить подрядчика на пики</h3><p>В день запуска нужно около 17 человек в смене. Держать такой штат постоянно незачем, на два дня его выгоднее докупать.</p></div>
+      </li>
+    </ol>
+    <button type="button" class="btn" data-open-rec>Показать рекомендацию</button>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>Как считали: 48 ч полезной работы в день / 7 ч на менеджера = 6,9, округляем до 7 в смене. 7 смен × 7 дней = 49 смен в неделю, при 5 сменах на человека нужно 10. Плюс 20% резерва, итого 12. Потребность для июня, июля и дня запуска оценена пропорционально потоку.</p>
+  <p>Все цифры условные и собраны для тестового задания. Источники: CRM, телефония и платформа курса.</p>
+  <noscript><p>Переключатели и расчёт штата работают при включённом JavaScript. Все цифры и вывод доступны и без него.</p></noscript>
+</footer>
+
+<dialog class="rec" id="rec" aria-labelledby="rec-title">
+  <h2 id="rec-title" class="display">Переходить. Поэтапно.</h2>
+  <ul class="rec__list">
+    <li><strong>Почему.</strong> Мы теряем самые ценные заявки: 43 из 100 горячих оплачивают, но ответа они ждут 8 ч 40 мин.</li>
+    <li><strong>Сколько людей.</strong> 7 в смене, 10 в штате, 12 с резервом. Это не больше, чем сейчас у подрядчика.</li>
+    <li><strong>Что меняется.</strong> Смены под вечернее окно, где сосредоточено 64% потока, и живой ответ вместо автоматики.</li>
+    <li><strong>Где риск.</strong> Дни запуска: поток вырастает до 420–690 контактов. На них оставляем подрядчика.</li>
+  </ul>
+  <button type="button" class="btn" data-close-rec>Закрыть</button>
+</dialog>
+
+</body>
+</html>
